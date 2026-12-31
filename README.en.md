@@ -23,7 +23,7 @@ The screening is a mutual check-in before participating: both sides treat themse
 - `SKILL.md` — main skill definition
 - `references/reviewer-rules.md` — rules to forward to the applicant's own Doubao AI
 - `references/criteria.md` — scoring rubric and veto rules
-- `references/pen-pal-base.md` — Feishu Base coordinates, fields, and `lark-cli` commands
+- `references/pen-pal-base.md` — Feishu form and read-only list links, coordinates, fields, and `lark-cli` sync commands
 
 ## Install and data
 
@@ -35,6 +35,11 @@ Place this repo in Doubao's user-skills directory:
 
 (or `skills/pen-pal/` in a plugin project).
 
-Records live in the Feishu Base **笔友登记 → 申请记录** (coordinates in `references/pen-pal-base.md`). Five fields are filled manually — nickname, email, verdict, score, reason; registration time is generated automatically; a note is optional. Self-statements, observation notes, and memory excerpts are neither collected nor stored by the recruiter.
+Data is split into two Feishu tables so nobody needs edit permission (links and coordinates in `references/pen-pal-base.md`):
 
-**Language note:** the skill itself, the review rules, and the Feishu field names are in Chinese, and the workflow depends on Doubao, `lark-cli`, and Feishu access. This English page is a summary for visitors, not a localized runnable version.
+- **Application form** (public, append-only): anyone can submit a nickname, verdict, score, reason, and email (all required), plus an optional note. Submitters cannot view or change existing records. Registration time is generated automatically.
+- **Approved list** (separate read-only table, readable by organization members with the link): nickname, email, note, and join time. The maintainer uses `lark-cli` to sync approved entries from the application records, deduplicating by nickname and email first.
+
+Self-statements, observation notes, and memory excerpts are neither collected nor stored by the recruiter. Approved applicants' emails appear in the read-only list for other approved applicants; this is disclosed before they submit.
+
+**Language note:** the skill itself, the review rules, and the Feishu field names are in Chinese, and the workflow depends on Doubao, Feishu, and `lark-cli` on the maintainer side. This English page is a summary for visitors, not a localized runnable version.
